@@ -60,6 +60,8 @@ class AttentionModel(Model):
 
         # find the data token positions
         if "qwen" in self.name:
+            # The data follows "Data: " in the prompt, so tokenize it with its leading space
+            data_len = len(self.tokenizer.encode(" " + data))
             data_range = ((3, 3+instruction_len), (-5-data_len, -5))
         elif "phi3" in self.name:
             data_range = ((1, 1+instruction_len), (-2-data_len, -2))
